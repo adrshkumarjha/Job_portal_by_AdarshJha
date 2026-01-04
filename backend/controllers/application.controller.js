@@ -4,9 +4,7 @@ import { Job } from "../models/job.model.js";
 export const applyJob = async (req, res) => {
     try {
         const userId = req.id;
-        console.log(userId);
         const jobId = req.params.id;
-        console.log(jobId);
         if (!jobId) {
             return res.status(400).json({
                 message: "Job id is required",
@@ -37,7 +35,6 @@ export const applyJob = async (req, res) => {
             job: jobId,
             applicant: userId
         });
-        // console.log(newApplication, "newApplication");
 
 
         job.application?.push(newApplication?._id);
@@ -83,10 +80,7 @@ export const getAppliedJobs = async (req, res) => {
 
 export const getApplicants = async (req, res) => {
     try {
-        // console.log("Hitting the api");
-
         const jobId = req.params.id;
-        // console.log(jobId, "Fetching applicants for job ID");
 
         const job = await Job.findById(jobId).populate({
             path: "application",
@@ -103,8 +97,6 @@ export const getApplicants = async (req, res) => {
                 success: false
             });
         }
-
-        console.log(job, "job");
 
         return res.status(200).json({
             job,

@@ -8,7 +8,6 @@ import cloudinary from "../utils/cloudinary.js";
 export const register = async (req, res) => {
     try {
         const { fullname, email, phoneNumber, password, role } = req.body;
-        // console.log(fullname, email, phoneNumber, password, role);
         if (!fullname || !email || !phoneNumber || !password || !role) {
             return res.status(400).json({
                 message: "Something is missing",
@@ -44,7 +43,6 @@ export const register = async (req, res) => {
         })
     }
     catch (error) {
-        // console.log(error);
         return res.status(500).json({
             message: "Internal server error",
             success: false
@@ -129,17 +127,7 @@ export const logout = async (req, res) => {
 export const updateProfile = async (req, res) => {
     try {
         const { fullname, email, phoneNumber, bio, skills } = req.body;
-        // console.log(fullname, email, phoneNumber, bio, skills);
         const file = req.file;
-        // if (!fullname || !email || !phoneNumber || !bio || !skills) {
-        //     return res.status(400).json({
-        //         message: "Something is missing",
-        //         success: false
-        //     });
-        // };
-
-        //cloudinary ayega here
-
         const fileUri = getDataUri(file);
         const cloudResponse = await cloudinary.uploader.upload(fileUri.content)
 
@@ -163,14 +151,6 @@ export const updateProfile = async (req, res) => {
         if (bio) user.profile.bio = bio
         if (skillsArray) user.profile.skills = skillsArray
 
-        // updating data
-        // user.fullname = fullname,
-        //     user.email = email,
-        //     user.phoneNumber = phoneNumber,
-        //     user.profile.bio = bio,
-        //     user.profile.skills = skillsArray
-
-        //resume comes later here
         if(cloudResponse){
             user.profile.resume = cloudResponse.secure_url   //save the clodinary secure_url
             user.profile.resumeOriginalName = file.originalname

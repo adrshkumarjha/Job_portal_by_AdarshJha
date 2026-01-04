@@ -17,9 +17,6 @@ export const postJob = async (req, res) => {
     } = req.body;
 
     const userId = req.id;
-    // console.log(userId, "check krna hai");
-    // console.log(req);
-
     if (
       !title ||
       !description ||
@@ -148,7 +145,7 @@ export const getAdminJobs = async (req, res) => {
       path:"company",
       createdAt:-1
     });
-// console.log("jobbbbbbbbbbbb",jobs)
+
     if (!jobs) {
       return res.status(404).json({
         message: "Jobs not found",

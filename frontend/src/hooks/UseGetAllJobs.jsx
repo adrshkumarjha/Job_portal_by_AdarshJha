@@ -6,20 +6,18 @@ import { useDispatch, useSelector } from "react-redux";
 
 const UseGetAllJobs = () => {
   const dispatch = useDispatch();
-  const {searchedQuery} = useSelector(store=>store.job);
+  const { searchedQuery } = useSelector((store) => store.job);
 
   useEffect(() => {
     const fetchAllJobs = async () => {
-      // debugger
       try {
-        // const res = await axios.get(`${JOB_API_END_POINT}/getallJobs`, {
-        // const res = await axios.get(`${JOB_API_END_POINT}/getallJobs?keyword=${searchedQuery}`, {
-        //   withCredentials: true
-        // });
-         const res = await axios.get(`${JOB_API_END_POINT}/getallJobs?keyword=${searchedQuery}`, {
-          withCredentials: true
-        });
-        // console.log("qqqqqqqqq",res)
+        const res = await axios.get(
+          `${JOB_API_END_POINT}/getallJobs?keyword=${searchedQuery}`,
+          {
+            withCredentials: true,
+          }
+        );
+
         if (res?.data?.success) {
           dispatch(setAllJobs(res?.data?.jobs));
         }
